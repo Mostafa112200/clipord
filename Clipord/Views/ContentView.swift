@@ -42,7 +42,7 @@ struct ContentView: View {
                     guard phase == .active else { return }
                     store.reload()
                     if store.autoCapture {
-                        store.capturePasteboard()
+                        store.capturePasteboardIfChanged()
                     }
                 }
         }

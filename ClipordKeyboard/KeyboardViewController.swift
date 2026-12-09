@@ -1,4 +1,4 @@
-import SwiftUI
+﻿import SwiftUI
 import UIKit
 
 final class KeyboardViewController: UIInputViewController {
@@ -47,7 +47,9 @@ final class KeyboardViewController: UIInputViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         store.reload()
-        captureClipboardIfPossible()
+        if hasFullAccess {
+            store.capturePasteboardIfChanged()
+        }
     }
 
     override func updateViewConstraints() {
@@ -58,13 +60,5 @@ final class KeyboardViewController: UIInputViewController {
             heightConstraint = constraint
         }
         super.updateViewConstraints()
-    }
-
-    private func captureClipboardIfPossible() {
-        guard hasFullAccess,
-              let text = UIPasteboard.general.string?
-                .trimmingCharacters(in: .whitespacesAndNewlines),
-              !text.isEmpty else { return }
-        store.add(text)
     }
 }

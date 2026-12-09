@@ -23,6 +23,7 @@ final class ClipboardStore: ObservableObject {
     private enum Keys {
         static let autoCapture = "clipord.autoCapture"
         static let maxItems = "clipord.maxItems"
+        static let lastChangeCount = "clipord.lastChangeCount"
     }
 
     private let historyURL = ClipStorage.historyURL
@@ -44,6 +45,17 @@ final class ClipboardStore: ObservableObject {
     }
 
     func capturePasteboard() {
+        readAndStore(changeCount: UIPasteboard.general.changeCount)
+    }
+
+    func capturePasteboardIfChanged() {
+        let count = UIPasteboard.general.changeCount
+        guard count != UserDefaults.standard.integer(forKey: Keys.lastChangeCount) else { return }
+        readAndStore(changeCount: count)
+    }
+
+    private func readAndStore(changeCount: Int) {
+        UserDefaults.standard.set(changeCount, forKey: Keys.lastChangeCount)
         guard let text = UIPasteboard.general.string?
             .trimmingCharacters(in: .whitespacesAndNewlines),
             !text.isEmpty else { return }

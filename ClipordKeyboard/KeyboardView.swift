@@ -225,13 +225,11 @@ struct KeyboardRootView: View {
             showToast("Enable Full Access in Settings")
             return
         }
-        guard let text = UIPasteboard.general.string?
-            .trimmingCharacters(in: .whitespacesAndNewlines),
-            !text.isEmpty else {
+        guard UIPasteboard.general.hasStrings else {
             showToast("Clipboard is empty")
             return
         }
-        store.add(text)
+        store.capturePasteboard()
         showToast("Captured")
     }
 

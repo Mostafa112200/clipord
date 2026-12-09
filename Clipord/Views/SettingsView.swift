@@ -1,10 +1,17 @@
-import SwiftUI
+﻿import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var store: ClipboardStore
     @Environment(\.dismiss) private var dismiss
 
     @State private var confirmClear = false
+
+    private var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "1.1"
+        let build = info?["CFBundleVersion"] as? String ?? "2"
+        return "\(short) (\(build))"
+    }
 
     var body: some View {
         NavigationStack {
@@ -14,7 +21,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Capture")
                 } footer: {
-                    Text("iOS shows a paste permission prompt whenever Clipord reads the clipboard. Disable this and use the Paste button instead.")
+                    Text("When enabled, Clipord reads the clipboard only after its content changes. iOS may ask for paste permission. Disable this and use the Paste button instead.")
                 }
 
                 Section("History") {
@@ -48,7 +55,7 @@ struct SettingsView: View {
                 }
 
                 Section("About") {
-                    LabeledContent("Version", value: "1.0 (1)")
+                    LabeledContent("Version", value: appVersion)
                     LabeledContent("Stored clips", value: "\(store.items.count)")
                     LabeledContent("Pinned", value: "\(store.items.filter(\.isPinned).count)")
                 }
