@@ -31,6 +31,22 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Clipord Keyboard")
+                            .font(.headline)
+                        Text("Open Settings → General → Keyboard → Keyboards → Add New Keyboard → Clipord Keyboard.")
+                        Text("Then tap Clipord Keyboard and turn on Allow Full Access so it can capture the clipboard.")
+                    }
+                    .font(.footnote)
+                } header: {
+                    Text("Use from any app")
+                } footer: {
+                    Text(ClipStorage.isShared
+                         ? "The keyboard shares this history with the app."
+                         : "History is shared with the keyboard only when the app is signed with an App Group-enabled certificate; otherwise the keyboard keeps its own history.")
+                }
+
                 Section("About") {
                     LabeledContent("Version", value: "1.0 (1)")
                     LabeledContent("Stored clips", value: "\(store.items.count)")

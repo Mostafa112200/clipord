@@ -25,16 +25,15 @@ final class ClipboardStore: ObservableObject {
         static let maxItems = "clipord.maxItems"
     }
 
-    private let historyURL: URL
+    private let historyURL = ClipStorage.historyURL
 
     init() {
         autoCapture = UserDefaults.standard.object(forKey: Keys.autoCapture) as? Bool ?? true
         maxItems = UserDefaults.standard.object(forKey: Keys.maxItems) as? Int ?? 100
+        load()
+    }
 
-        let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
-        historyURL = directory.appendingPathComponent("clipord_history.json")
-
+    func reload() {
         load()
     }
 

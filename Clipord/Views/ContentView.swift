@@ -39,8 +39,11 @@ struct ContentView: View {
                     toastView
                 }
                 .onChange(of: scenePhase) { phase in
-                    guard phase == .active, store.autoCapture else { return }
-                    store.capturePasteboard()
+                    guard phase == .active else { return }
+                    store.reload()
+                    if store.autoCapture {
+                        store.capturePasteboard()
+                    }
                 }
         }
     }
